@@ -1380,105 +1380,52 @@
       });
       $('rs2').onclick = () => location.reload();
     </script>
-html
-<!-- ===== NHẠC NỀN TỪ YOUTUBE ===== -->
-<div id="ytWrap"><div id="ytPlayer"></div></div>
-<button id="musicBtn" aria-label="Bật/tắt nhạc" title="Bật/tắt nhạc">🎵</button>
 
-<style>
-  #ytWrap {
-    position: fixed;
-    right: 0; bottom: 0;
-    width: 2px; height: 2px;
-    opacity: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  #musicBtn {
-    position: fixed;
-    top: calc(12px + env(safe-area-inset-top, 0px));
-    right: 12px;
-    z-index: 9999;
-    width: 44px; height: 44px;
-    border: none; border-radius: 50%;
-    background: rgba(255, 255, 255, .85);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
-    font-size: 20px;
-    cursor: pointer;
-  }
-  #musicBtn.off { opacity: .55; }
-  #musicBtn.off::after {
-    content: "";
-    position: absolute;
-    left: 8px; right: 8px; top: 50%;
-    height: 2px;
-    background: #3a1030;
-    transform: rotate(-45deg);
-  }
-</style>
 
+
+
+
+
+<audio id="bgm" src="nhac.mp3" loop preload="auto"></audio>
 <script>
-  const YT_VIDEO_ID = 'iS4YAJ_2IKA';
-  const YT_START = 0;      // bắt đầu từ giây thứ mấy
-  const YT_VOLUME = 60;    // 0 → 100
-
-  let ytPlayer, ytReady = false, wantPlay = false, userMuted = false;
-  const mbtn = document.getElementById('musicBtn');
-  mbtn.classList.add('off');
-
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
-
-  window.onYouTubeIframeAPIReady = function () {
-    ytPlayer = new YT.Player('ytPlayer', {
-      width: '2', height: '2',
-      videoId: YT_VIDEO_ID,
-      playerVars: {
-        autoplay: 0, controls: 0, playsinline: 1,
-        loop: 1, playlist: YT_VIDEO_ID,
-        start: YT_START, rel: 0, modestbranding: 1
-      },
-      events: {
-        onReady: () => {
-          ytReady = true;
-          ytPlayer.setVolume(YT_VOLUME);
-          if (wantPlay && !userMuted) ytPlayer.playVideo();
-        },
-        onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING) mbtn.classList.remove('off');
-          if (e.data === YT.PlayerState.PAUSED) mbtn.classList.add('off');
-        }
-      }
-    });
-  };
-
-  function startMusic() {
-    wantPlay = true;
-    if (ytReady && !userMuted) ytPlayer.playVideo();
-  }
-
-  function firstTouch() {
-    startMusic();
-    removeEventListener('pointerdown', firstTouch);
-    removeEventListener('keydown', firstTouch);
-  }
-  addEventListener('pointerdown', firstTouch);
-  addEventListener('keydown', firstTouch);
-
-  mbtn.addEventListener('pointerdown', e => e.stopPropagation());
-  mbtn.addEventListener('click', e => {
-    e.stopPropagation();
-    if (!ytReady) { wantPlay = true; return; }
-    if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
-      userMuted = true;
-      ytPlayer.pauseVideo();
-    } else {
-      userMuted = false;
-      ytPlayer.playVideo();
+  (function () {
+    const audio = document.getElementById('bgm');
+    audio.volume = 0.6; // 0 → 1
+    function start() {
+      audio.play().then(() => {
+        removeEventListener('pointerdown', start);
+        removeEventListener('keydown', start);
+      }).catch(() => {});
     }
-  });
+    addEventListener('pointerdown', start);
+    addEventListener('keydown', start);
+  })();
 </script>
-<!-- ===== HẾT PHẦN NHẠC ===== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
   </body>
 </html>
